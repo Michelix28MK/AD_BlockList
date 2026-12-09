@@ -8,13 +8,68 @@ jobs:
     steps:
       - name: Scarica il repository
         run: git clone --depth=1 "https://github.com/${{ github.repository }}.git" .
+
       - name: Controlla formato e duplicati
         run: |
           status=0
+          details=""
+          {
+            echo "## 🧾 Risultato controllo liste"
+            echo ""
+            echo "| File | Domini | Righe non valide | Duplicati | Esito |"
+            echo "|------|:------:|:----------------:|:---------:|:-----:|"
+          } >> "$GITHUB_STEP_SUMMARY"
+
           for f in Blocklist Blocklist_extra; do
-            bad=$(grep -vE '^\s*(#.*)?$|^[A-Za-z0-9._-]+\.[A-Za-z]{2,}$' "$f" || true)
-            if [ -n "$bad" ]; then echo "Righe non valide in $f:"; echo "$bad"; status=1; fi
+            total=$(grep -cvE '^\s*(#.*)?$' "$f" || true)
+            bad=$(grep -nvE '^\s*(#.*)?$|^[A-Za-z0-9._-]+\.[A-Za-z]{2,}$' "$f" || true)
             dup=$(grep -vE '^\s*(#.*)?$' "$f" | sort | uniq -d || true)
-            if [ -n "$dup" ]; then echo "Duplicati in $f:"; echo "$dup"; status=1; fi
+            nbad=0; ndup=0
+            if [ -n "$bad" ]; then nbad=$(echo "$bad" | wc -l); fi
+            if [ -n "$dup" ]; then ndup=$(echo "$dup" | wc -l); fi
+
+            echo "━━━━ $f ━━━━"
+            echo "Domini nella lista: $total"
+
+            if [ "$nbad" -gt 0 ]; then
+              status=1
+              echo "❌ Righe non valide: $nbad"
+              while IFS=: read -r num content; do
+                echo "   riga $num: $content"
+                echo "::error file=$f,line=$num::Riga non valida: $content"
+                details="$details- \`$f\` riga $num: riga non valida \`$content\`"$'\n'
+              done <<< "$bad"
+            else
+              echo "✅ Nessuna riga non valida"
+            fi
+
+            if [ "$ndup" -gt 0 ]; then
+              status=1
+              echo "❌ Duplicati: $ndup"
+              while read -r d; do
+                lines=$(grep -nxF "$d" "$f" | cut -d: -f1 | paste -sd, -)
+                echo "   $d (righe $lines)"
+                echo "::error file=$f::Duplicato: $d (righe $lines)"
+                details="$details- \`$f\`: duplicato \`$d\` (righe $lines)"$'\n'
+              done <<< "$dup"
+            else
+              echo "✅ Nessun duplicato"
+            fi
+            echo ""
+
+            if [ "$nbad" -eq 0 ] && [ "$ndup" -eq 0 ]; then esito="✅ OK"; else esito="❌ Da correggere"; fi
+            echo "| \`$f\` | $total | $nbad | $ndup | $esito |" >> "$GITHUB_STEP_SUMMARY"
           done
+
+          if [ -n "$details" ]; then
+            { echo ""; echo "### Problemi trovati"; echo ""; printf '%s' "$details"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ "$status" -eq 0 ]; then
+            echo "🎉 Tutte le liste sono valide"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "🎉 **Tutte le liste sono valide**" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "⚠️ Ci sono problemi da correggere (vedi sopra)"
+          fi
           exit $status
