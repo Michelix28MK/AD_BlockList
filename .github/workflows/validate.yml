@@ -1,0 +1,20 @@
+name: Validate lists
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla formato e duplicati
+        run: |
+          status=0
+          for f in Blocklist Blocklist_extra; do
+            bad=$(grep -vE '^\s*(#.*)?$|^[A-Za-z0-9._-]+\.[A-Za-z]{2,}$' "$f" || true)
+            if [ -n "$bad" ]; then echo "Righe non valide in $f:"; echo "$bad"; status=1; fi
+            dup=$(grep -vE '^\s*(#.*)?$' "$f" | sort | uniq -d || true)
+            if [ -n "$dup" ]; then echo "Duplicati in $f:"; echo "$dup"; status=1; fi
+          done
+          exit $status
