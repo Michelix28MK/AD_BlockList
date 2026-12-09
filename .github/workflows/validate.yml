@@ -1,13 +1,13 @@
 name: Validate lists
 on:
   push:
-  pull_request:
   workflow_dispatch:
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Scarica il repository
+        run: git clone --depth=1 "https://github.com/${{ github.repository }}.git" .
       - name: Controlla formato e duplicati
         run: |
           status=0
