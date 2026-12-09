@@ -1,0 +1,38 @@
+# ============================================================
+# Michele's Pi-hole blocklist - EXTRA (aggressiva)
+# Domini che bloccano tracker ma POSSONO ROMPERE siti o app.
+# Aggiungila in Pi-hole come lista separata, cosi' puoi disattivarla
+# al volo (Lists -> toggle) se qualcosa smette di funzionare.
+# ============================================================
+
+# --- Analytics Google (rompono form, checkout, alcuni login) ---
+www.google-analytics.com
+www.googletagmanager.com
+
+# --- Google/YouTube (possono rompere video e download yt-dlp) ---
+redirector.googlevideo.com
+dai.google.com
+
+# --- Meta / social (rompono login, app e embed) ---
+i.instagram.com
+graph.facebook.com
+connect.facebook.net
+widgets.pinterest.com
+
+# --- Banner del consenso cookie (CMP): siti che si bloccano o ripropongono il banner ---
+privacyportal.onetrust.com
+consent.cookiebot.com
+consentcdn.cookiebot.com
+consent.trustarc.com
+sdk.privacy-center.org
+cdn.privacy-mgmt.com
+app.usercentrics.eu
+
+# --- Servizi usati anche dalle app ---
+clientstream.launchdarkly.com
+api.onesignal.com
+pdst.fm
+
+# --- Servizi di sistema Huawei / OnePlus ---
+grs.hicloud.com
+open.oneplus.net
