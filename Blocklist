@@ -1,0 +1,73 @@
+# ============================================================
+# Michele's Pi-hole blocklist - LISTA PRINCIPALE
+# Pubblicita' e tracker, telemetria dei produttori di dispositivi.
+# Un dominio per riga, solo match esatto (niente sottodomini).
+# Per i domini che possono rompere siti/app vedi blocklist-extra.txt
+# ============================================================
+
+# --- Google Ads / DoubleClick ---
+pagead2.googlesyndication.com
+www.googletagservices.com
+googleads.g.doubleclick.net
+googleads4.g.doubleclick.net
+ad.doubleclick.net
+adclick.g.doubleclick.net
+cm.g.doubleclick.net
+stats.g.doubleclick.net
+static.doubleclick.net
+m.doubleclick.net
+mediavisor.doubleclick.net
+pubads.g.doubleclick.net
+securepubads.g.doubleclick.net
+pagead.l.doubleclick.net
+
+# --- Reti pubblicitarie e misurazione ---
+c.amazon-adsystem.com
+widgets.outbrain.com
+sb.scorecardresearch.com
+pixel.adsafeprotected.com
+static.adsafeprotected.com
+fw.adsafeprotected.com
+t.pepperjamnetwork.com
+vk-ads.com
+ssl.p.jwpcdn.com
+
+# --- Analytics di terze parti ---
+eu.posthog.com
+us.i.posthog.com
+
+# --- Xiaomi / MIUI ---
+api.ad.xiaomi.com
+sdkconfig.ad.intl.xiaomi.com
+data.mistat.india.xiaomi.com
+data.mistat.xiaomi.com
+tracking.rus.miui.com
+
+# --- Oppo / OnePlus / Realme ---
+adx.ads.oppomobile.com
+adsfs.oppomobile.com
+data.ads.oppomobile.com
+bdapi-ads.realmemobile.com
+iot-logser.realme.com
+
+# --- Samsung ---
+samsungads.com
+config.samsungads.com
+smetrics.samsung.com
+samsung-com.112.2o7.net
+analytics-api.samsunghealthcn.com
+
+# --- Huawei ---
+ads.huawei.com
+logservice.hicloud.com
+metrics.data.hicloud.com
+
+# --- Apple ---
+iadsdk.apple.com
+api-adservices.apple.com
+metrics.icloud.com
+metrics.mzstatic.com
+
+# --- Smart TV / streaming ---
+ads.roku.com
+ngfts.lge.com
